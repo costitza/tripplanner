@@ -29,3 +29,60 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* ===== Tema Trip Planner ===== */
+:root {
+  --tp-cream: #F7F2E7;
+  --tp-lime: #CFE39A;
+  --tp-olive: #7A8B2E;
+  --tp-olive-dark: #3E4A1A;
+  --tp-coral: #D65A3C;
+  --tp-orange: #E8954A;
+  --tp-gradient: linear-gradient(90deg, var(--tp-coral), var(--tp-orange));
+}
+
+body {
+  background: var(--tp-cream);
+  color: var(--tp-olive-dark);
+  font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, .tp-display {
+  font-family: "Rubik Mono One", sans-serif;
+  text-transform: uppercase;
+}
+
+/* ===== Bara de navigare ===== */
+.tp-navbar {
+  background: rgba(247, 242, 231, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--tp-lime);
+}
+
+.tp-brand {
+  font-family: "Rubik Mono One", sans-serif;
+  background: var(--tp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+.tp-brand img {
+  width: 40px;
+  transition: transform 0.3s;
+}
+
+.tp-brand:hover img {
+  transform: rotate(-10deg) scale(1.1);
+}
+
+.tp-navbar .nav-link {
+  border-radius: 50rem;
+  padding: 0.4rem 1rem !important;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.tp-navbar .nav-link:hover {
+  background: var(--tp-lime);
+}
