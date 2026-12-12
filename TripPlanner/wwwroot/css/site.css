@@ -9,7 +9,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--tp-olive);
 }
 
 html {
@@ -46,7 +46,8 @@ html {
 }
 
 h1, h2, .tp-display {
-  font-family: "Rubik Mono One", sans-serif;
+  font-family: "Rubik", sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -57,9 +58,9 @@ h1, h2, .tp-display {
 }
 
 .tp-brand {
-  font-family: "Rubik Mono One", sans-serif;
+  font-family: "Rubik", sans-serif;
+  font-weight: 800;
   font-size: 1rem;
-  word-spacing: -0.4em;
   background: var(--tp-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -112,7 +113,8 @@ h1, h2, .tp-display {
 
 .sticker {
   display: inline-block;
-  font-family: "Rubik Mono One", sans-serif;
+  font-family: "Rubik", sans-serif;
+  font-weight: 800;
   font-size: 0.85rem;
   padding: 0.35rem 1rem;
   border-radius: 50rem;
@@ -137,3 +139,26 @@ h1, h2, .tp-display {
 .status-defacut { background: var(--tp-orange); color: #fff; }
 .status-indesfasurare { background: var(--tp-lime); color: var(--tp-olive-dark); }
 .status-finalizata { background: var(--tp-olive); color: #fff; }
+
+.tp-gradient-text {
+  background: var(--tp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tp-hero {
+  background: var(--tp-lime);
+}
+
+.tp-hero-visual {
+  max-width: 340px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tp-cream);
+  border: 3px dashed var(--tp-olive);
+}
+
+.tp-hero-visual img {
+  width: 55%;
+}
