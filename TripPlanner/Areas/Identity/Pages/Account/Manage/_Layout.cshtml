@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="text-center my-4 my-md-5">
+    <span class="sticker mb-3">Contul meu</span>
+    <h1 class="h2 mb-2">Gestionează-ți contul</h1>
+    <p class="text-body-secondary mb-0">Actualizează-ți datele, emailul sau parola.</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    <div class="col-md-4 col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-2">
+            <partial name="_ManageNav" />
+        </div>
+    </div>
+    <div class="col-md-8 col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}
