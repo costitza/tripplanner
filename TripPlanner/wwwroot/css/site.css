@@ -17,10 +17,6 @@ html {
   min-height: 100%;
 }
 
-body {
-  margin-bottom: 60px;
-}
-
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
@@ -61,6 +57,8 @@ h1, h2, .tp-display {
 
 .tp-brand {
   font-family: "Rubik Mono One", sans-serif;
+  font-size: 1rem;
+  word-spacing: -0.4em;
   background: var(--tp-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -68,7 +66,7 @@ h1, h2, .tp-display {
 }
 
 .tp-brand img {
-  width: 40px;
+  width: 32px;
   transition: transform 0.3s;
 }
 
@@ -81,6 +79,14 @@ h1, h2, .tp-display {
   padding: 0.4rem 1rem !important;
   font-weight: 500;
   transition: background 0.2s;
+}
+
+.tp-navbar .navbar-nav {
+  align-items: center;
+}
+
+.tp-navbar form {
+  margin: 0;
 }
 
 .tp-navbar .nav-link:hover {

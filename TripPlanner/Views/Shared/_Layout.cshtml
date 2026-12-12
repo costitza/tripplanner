@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/TripPlanner.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <header>
-        <nav class="navbar navbar-expand-md tp-navbar sticky-top">
+        <nav class="navbar navbar-expand-md tp-navbar sticky-top py-2">
             <div class="container">
                 <a class="navbar-brand tp-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
                     <img src="~/images/logo.png" alt="Logo Trip Planner" /> Trip Planner
@@ -23,7 +23,7 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="meniu">
-                    <ul class="navbar-nav me-auto gap-md-1">
+                    <ul class="navbar-nav mx-auto gap-md-1">
                         <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Acasă</a></li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
@@ -39,15 +39,17 @@
             </div>
         </nav>
     </header>
-    <div class="container">
+    <div class="container flex-grow-1">
         <main role="main" class="pb-3">
+            <partial name="_Alerts" />
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - TripPlanner - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <footer class="border-top py-4 mt-5">
+        <div class="container d-flex flex-column align-items-center gap-1 small">
+            <a class="tp-brand text-decoration-none" asp-controller="Home" asp-action="Index">Trip Planner</a>
+            <span class="text-body-secondary">&copy; 2026 · Raul Ababei &amp; Dragos Iosub</span>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
