@@ -1,0 +1,14 @@
+﻿@* Mesajele de succes și de eroare trimise din controllere prin TempData *@
+@{
+    var mesaje = new[] { ("Success", "success"), ("Error", "danger") };
+}
+@foreach (var (cheie, tip) in mesaje)
+{
+    if (TempData[cheie] is string text)
+    {
+        <div class="alert alert-@tip alert-dismissible fade show rounded-4 border-0 shadow-sm mt-3" role="alert">
+            @text
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Închide"></button>
+        </div>
+    }
+}
