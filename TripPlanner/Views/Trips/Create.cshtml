@@ -1,21 +1,21 @@
 @model Trip
   
 @{
-    ViewData["Title"] = "Calatorie noua";
+    ViewData["Title"] = "Călătorie nouă";
 }
 
 <div class="row justify-content-center mt-4">
     <div class="col-lg-8">
         <div class="card border-0 shadow-sm rounded-4 p-4">
-            <h1 class="h3 mb-4">Calatorie noua</h1>
+            <h1 class="h3 mb-4">Călătorie nouă</h1>
 
             <form asp-action="Create">
 
                 <partial name="_TripForm" />                                                                                                                                                     
                                                                                                                                                                             
                 <div class="d-flex gap-2">                                                                                                                                 
-                    <button type="submit" class="btn btn-primary rounded-pill px-4">Salveaza</button>                                                                      
-                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Inapoi</a>                                                                   
+                    <button type="submit" class="btn btn-primary rounded-pill px-4">Salvează</button>                                                                      
+                    <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">Înapoi</a>                                                                   
                 </div>                                                                                                                                                     
             </form>
         </div>

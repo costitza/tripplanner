@@ -16,14 +16,14 @@
             @if (canManage)                                                                                                                                                
             {                                                                                                                                                              
                 <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary rounded-pill px-4">                                                           
-                    Editeaza                                                                                                                                               
+                    Editează                                                                                                                                               
                 </a>                                                                                                                                                       
                 <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger rounded-pill px-4">                                                          
-                    Sterge                                                                                                                                                 
+                    Șterge                                                                                                                                                 
                 </a>                                                                                                                                                       
             }                                                                                                                                                              
             <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">                                                                                     
-                Inapoi la lista                                                                                                                                            
+                Înapoi la listă                                                                                                                                            
             </a>                                                                                                                                                           
         </div>                                                                                                                                                             
     </div>                                                                                                                                                                 
@@ -31,7 +31,7 @@
     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">                                                                                                               
         <div class="row g-3 mb-3">                                                                                                                                         
             <div class="col-md-4">                                                                                                                                         
-                <div class="text-body-secondary small">Perioada</div>                                                                                                      
+                <div class="text-body-secondary small">Perioadă</div>                                                                                                      
                 <div class="fw-medium">                                                                                                                                    
                     @Model.StartDate.ToString("dd.MM.yyyy") – @Model.EndDate.ToString("dd.MM.yyyy")                                                                        
                 </div>                                                                                                                                                     
@@ -43,7 +43,7 @@
                 </div>                                                                                                                                                     
             </div>                                                                                                                                                         
             <div class="col-md-4">                                                                                                                                         
-                <div class="text-body-secondary small">Creata la</div>                                                                                                     
+                <div class="text-body-secondary small">Creată la</div>                                                                                                     
                 <div class="fw-medium">@Model.CreatedAt.ToString("dd.MM.yyyy")</div>                                                                                       
             </div>                                                                                                                                                         
         </div>                                                                                                                                                             
@@ -55,10 +55,10 @@
     </div>                                                                                                                                                                 
                                                                                                                                                                             
     <div class="card border-0 shadow-sm rounded-4 p-4">                                                                                                                    
-        <h2 class="h5 mb-3">Participanti (@Model.Participants.Count)</h2>                                                                                                  
+        <h2 class="h5 mb-3">Participanți (@Model.Participants.Count)</h2>                                                                                                  
         @if (!Model.Participants.Any())                                                                                                                                    
         {                                                                                                                                                                  
-            <p class="text-body-secondary mb-0">Nu exista inca participanti adaugati.</p>                                                                                  
+            <p class="text-body-secondary mb-0">Nu există încă participanți adăugați.</p>                                                                                  
         }                                                                                                                                                                  
         else                                                                                                                                                               
         {                                                                                                                                                                  
