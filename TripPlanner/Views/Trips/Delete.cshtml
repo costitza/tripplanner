@@ -1,0 +1,35 @@
+@model Trip                                                                                                                                                                
+
+@{
+    ViewData["Title"] = "Șterge călătoria";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h1 class="h3 text-danger mb-2">Șterge călătoria</h1>
+            <p class="mb-4">
+                Sigur vrei să ștergi călătoria <strong>@Model.Title</strong>? Acțiunea este ireversibilă.
+            </p>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-4 text-body-secondary">Destinație</dt>
+                <dd class="col-sm-8">@Model.Destination</dd>
+
+                <dt class="col-sm-4 text-body-secondary">Perioadă</dt>
+                <dd class="col-sm-8">
+                    @Model.StartDate.ToString("dd.MM.yyyy") – @Model.EndDate.ToString("dd.MM.yyyy")
+                </dd> 
+
+                <dt class="col-sm-4 text-body-secondary">Organizator</dt>
+                <dd class="col-sm-8">@Model.Organizer?.FirstName @Model.Organizer?.LastName</dd>
+            </dl> 
+
+            <form asp-action="Delete" class="d-flex gap-2"> 
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger rounded-pill px-4">Da, șterge</button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary rounded-pill px-4">Anulează</a>
+            </form>
+        </div>
+    </div>
+</div>
