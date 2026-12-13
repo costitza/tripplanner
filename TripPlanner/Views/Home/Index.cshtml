@@ -1,8 +1,82 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Acasă";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="tp-hero rounded-5 p-4 p-md-5 mt-4">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+            <span class="sticker mb-4">Călătorii de grup</span>
+            <h1 class="display-5 mb-3">Planifică aventura <span class="tp-gradient-text">împreună</span></h1>
+            <p class="lead mb-4">Creează călătoria, invită-ți prietenii și organizați fiecare activitate într-un singur loc.</p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
+                }
+                else
+                {
+                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Înregistrează-te</a>
+                    <a class="btn btn-outline-primary btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Login">Autentifică-te</a>
+                }
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="tp-hero-visual position-relative mx-auto d-flex align-items-center justify-content-center">
+                <img src="~/images/logo.png" alt="Logo Trip Planner" />
+                <span class="sticker position-absolute top-0 start-0">Activități</span>
+                <span class="sticker position-absolute top-50 end-0">Participanți</span>
+                <span class="sticker position-absolute bottom-0 start-0">Comentarii</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5 pt-4">
+    <div class="text-center mb-4">
+        <span class="sticker mb-3">Pas cu pas</span>
+        <h2>Cum funcționează</h2>
+    </div>
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+            <div class="tp-tile tile-purple p-4 h-100">
+                <div class="tp-tile-number">01</div>
+                <h3 class="h5 fw-bold">Creezi călătoria</h3>
+                <p class="mb-0">Alegi destinația, datele și o scurtă descriere. Devii automat organizatorul.</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="tp-tile tile-coral p-4 h-100">
+                <div class="tp-tile-number">02</div>
+                <h3 class="h5 fw-bold">Inviți participanți</h3>
+                <p class="mb-0">Adaugi prietenii în călătorie, iar ei văd tot ce ai planificat.</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="tp-tile tile-amber p-4 h-100">
+                <div class="tp-tile-number">03</div>
+                <h3 class="h5 fw-bold">Organizezi activități</h3>
+                <p class="mb-0">Fiecare activitate are status, date, poze sau video.</p>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="tp-tile tile-olive p-4 h-100">
+                <div class="tp-tile-number">04</div>
+                <h3 class="h5 fw-bold">Comentați împreună</h3>
+                <p class="mb-0">Discutați fiecare activitate direct acolo unde ați planificat-o.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="tp-cta rounded-5 p-4 p-md-5 mt-5 text-center">
+    <h2 class="mb-3">Gata de drum?</h2>
+    <p class="lead mb-4">Următoarea aventură începe cu o singură călătorie creată.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-light btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Index">Mergi la călătoriile mele</a>
+    }
+    else
+    {
+        <a class="btn btn-light btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Creează-ți cont</a>
+    }
+</section>
