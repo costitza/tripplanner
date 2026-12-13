@@ -14,7 +14,7 @@
             <form asp-action="New" method="post">
                 <partial name="_Form" model="Model" />
                 <div class="d-flex gap-2 justify-content-end">
-                    <a class="btn btn-outline-primary" asp-action="Index" asp-route-tripId="@Model.TripId">Renunță</a>
+                    <a class="btn btn-outline-primary" asp-controller="Trips" asp-action="Details" asp-route-id="@Model.TripId">Renunță</a>
                     <button type="submit" class="btn btn-primary">Adaugă activitatea</button>
                 </div>
             </form>

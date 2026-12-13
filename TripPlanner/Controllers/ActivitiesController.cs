@@ -13,28 +13,18 @@ public class ActivitiesController(ApplicationDbContext db, UserManager<Applicati
     private async Task<Trip?> GetOwnTripAsync(int tripId)
     {
         var userId = userManager.GetUserId(User);
+        var isAdmin = User.IsInRole("Admin");
         return await db.Trips
-            .Include(t => t.Activities)
-            .FirstOrDefaultAsync(t => t.Id == tripId && t.OrganizerId == userId);
+            .FirstOrDefaultAsync(t => t.Id == tripId && (isAdmin || t.OrganizerId == userId));
     }
 
     private async Task<Activity?> GetOwnActivityAsync(int id)
     {
         var userId = userManager.GetUserId(User);
+        var isAdmin = User.IsInRole("Admin");
         return await db.Activities
             .Include(a => a.Trip)
-            .FirstOrDefaultAsync(a => a.Id == id && a.Trip!.OrganizerId == userId);
-    }
-
-    public async Task<IActionResult> Index(int tripId)
-    {
-        var trip = await GetOwnTripAsync(tripId);
-        if (trip is null)
-        {
-            return NotFound();
-        }
-
-        return View(trip);
+            .FirstOrDefaultAsync(a => a.Id == id && (isAdmin || a.Trip!.OrganizerId == userId));
     }
 
     public async Task<IActionResult> New(int tripId)
@@ -75,7 +65,7 @@ public class ActivitiesController(ApplicationDbContext db, UserManager<Applicati
         await db.SaveChangesAsync();
 
         TempData["Success"] = "Activitatea a fost adăugată.";
-        return RedirectToAction(nameof(Index), new { tripId = activity.TripId });
+        return RedirectToAction("Details", "Trips", new { id = activity.TripId });
     }
 
     public async Task<IActionResult> Edit(int id)
@@ -116,7 +106,7 @@ public class ActivitiesController(ApplicationDbContext db, UserManager<Applicati
         await db.SaveChangesAsync();
 
         TempData["Success"] = "Activitatea a fost modificată.";
-        return RedirectToAction(nameof(Index), new { tripId = activity.TripId });
+        return RedirectToAction("Details", "Trips", new { id = activity.TripId });
     }
 
     [HttpPost]
@@ -133,6 +123,6 @@ public class ActivitiesController(ApplicationDbContext db, UserManager<Applicati
         await db.SaveChangesAsync();
 
         TempData["Success"] = "Activitatea a fost ștearsă.";
-        return RedirectToAction(nameof(Index), new { tripId = activity.TripId });
+        return RedirectToAction("Details", "Trips", new { id = activity.TripId });
     }
 }
