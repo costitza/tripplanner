@@ -38,6 +38,8 @@ public class Trip : IValidatableObject
 
     public ICollection<TripParticipant> Participants { get; set; } = new List<TripParticipant>();
 
+    public ICollection<Activity> Activities { get; set; } = new List<Activity>();
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (EndDate < StartDate)
