@@ -1,0 +1,36 @@
+@model Activity
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<input type="hidden" asp-for="TripId" />
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label fw-medium"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label fw-medium"></label>
+    <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Status" class="form-label fw-medium"></label>
+    <select asp-for="Status" asp-items="Html.GetEnumSelectList<ActivityStatus>()" class="form-select"></select>
+    <span asp-validation-for="Status" class="text-danger small"></span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <label asp-for="StartDate" class="form-label fw-medium"></label>
+        <input asp-for="StartDate" class="form-control" />
+        <span asp-validation-for="StartDate" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EndDate" class="form-label fw-medium"></label>
+        <input asp-for="EndDate" class="form-control" />
+        <span asp-validation-for="EndDate" class="text-danger small"></span>
+    </div>
+</div>

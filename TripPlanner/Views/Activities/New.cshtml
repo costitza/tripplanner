@@ -1,0 +1,27 @@
+@model Activity
+@{
+    ViewData["Title"] = "Activitate nouă";
+}
+
+<div class="row justify-content-center my-4 my-md-5">
+    <div class="col-lg-7">
+        <div class="text-center mb-4">
+            <span class="sticker mb-3">@ViewBag.TripTitle</span>
+            <h1 class="h2">Activitate nouă</h1>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <form asp-action="New" method="post">
+                <partial name="_Form" model="Model" />
+                <div class="d-flex gap-2 justify-content-end">
+                    <a class="btn btn-outline-primary" asp-controller="Trips" asp-action="Details" asp-route-id="@Model.TripId">Renunță</a>
+                    <button type="submit" class="btn btn-primary">Adaugă activitatea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

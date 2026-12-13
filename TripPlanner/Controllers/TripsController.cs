@@ -85,6 +85,7 @@ public class TripsController : Controller
             .Include(t => t.Organizer)
             .Include(t => t.Participants)
                 .ThenInclude(p => p.User)
+            .Include(t => t.Activities)
             .FirstOrDefaultAsync(t => t.Id == id);
 
         if (trip is null)
