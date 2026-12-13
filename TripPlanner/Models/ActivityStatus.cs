@@ -4,13 +4,13 @@ namespace TripPlanner.Models;
 
 public enum ActivityStatus 
 {
-    [Display(Name = "De facut")]
+    [Display(Name = "De făcut")]
     DeFacut, 
 
-    [Display(Name = "In desfasurare")]
+    [Display(Name = "În desfășurare")]
     InDesfasurare, 
 
-    [Display(Name = "Finalizata")]
+    [Display(Name = "Finalizată")]
     Finalizata
 }
 

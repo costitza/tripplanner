@@ -8,20 +8,20 @@ public class Activity : IValidatableObject
     public int Id { get; set; }
 
     [Required(ErrorMessage = "Titlul este obligatoriu.")]
-    [StringLength(150, ErrorMessage = "Titlul poate avea cel mult 150 de caractere")]
+    [StringLength(150, ErrorMessage = "Titlul poate avea cel mult 150 de caractere.")]
     [Display(Name = "Titlu")]
     public string Title { get; set; } = string.Empty; 
 
-    [Required(ErrorMessage = "Descrierea este obligatorie")]
+    [Required(ErrorMessage = "Descrierea este obligatorie.")]
     [StringLength(1000, ErrorMessage = "Descrierea poate avea cel mult 1000 de caractere.")]
     [Display(Name = "Descriere")]
     public string Description { get; set;} = string.Empty;
 
-    [Required(ErrorMessage = "Statusul este obligatoriu")]
+    [Required(ErrorMessage = "Statusul este obligatoriu.")]
     [Display(Name = "Status")]
     public ActivityStatus Status { get; set; } = ActivityStatus.DeFacut;
 
-    [Required(ErrorMessage = "Data de inceput este obligatorie.")]
+    [Required(ErrorMessage = "Data de început este obligatorie.")]
     [DataType(DataType.DateTime)]
     [Display(Name = "Data de început")]
     public DateTime StartDate { get; set; }
@@ -41,7 +41,7 @@ public class Activity : IValidatableObject
         if(EndDate <= StartDate)
         {
             yield return new ValidationResult(
-                "Data de finalizare trebuie sa fie dupa data de inceput",
+                "Data de finalizare trebuie să fie după data de început.",
                 new[] { nameof(EndDate) }
             );
         }
