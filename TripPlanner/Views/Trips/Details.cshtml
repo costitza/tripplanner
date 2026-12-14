@@ -54,25 +54,7 @@
         <p class="mb-0">@Model.Description</p>                                                                                                                             
     </div>                                                                                                                                                                 
                                                                                                                                                                             
-    <div class="card border-0 shadow-sm rounded-4 p-4">                                                                                                                    
-        <h2 class="h5 mb-3">Participanți (@Model.Participants.Count)</h2>                                                                                                  
-        @if (!Model.Participants.Any())                                                                                                                                    
-        {                                                                                                                                                                  
-            <p class="text-body-secondary mb-0">Nu există încă participanți adăugați.</p>                                                                                  
-        }                                                                                                                                                                  
-        else                                                                                                                                                               
-        {                                                                                                                                                                  
-            <ul class="list-group list-group-flush">                                                                                                                       
-                @foreach (var participant in Model.Participants)                                                                                                           
-                {                                                                                                                                                          
-                    <li class="list-group-item px-0">
-                        @participant.User?.FirstName @participant.User?.LastName
-                        <span class="text-body-secondary small">(@participant.User?.Email)</span>
-                    </li>                                                                                                                                                  
-                }                                                                                                                                                          
-            </ul>                                                                                                                                                          
-        }
-    </div>
+    <partial name="_Participants" model="Model" />
 
     <partial name="_ActivitiesList" model="Model" />
 </div>

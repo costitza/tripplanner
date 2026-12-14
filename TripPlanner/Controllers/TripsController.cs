@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
+using TripPlanner.Helpers;
 
 namespace TripPlanner.Controllers;
 
@@ -21,7 +22,8 @@ public class TripsController : Controller
 
     private bool CanManage(Trip trip)
     {
-        return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
+        return TripAccess.IsOrganizer(trip, _userManager.GetUserId(User)) || 
+            User.IsInRole("Admin");
     }
 
 
@@ -94,9 +96,8 @@ public class TripsController : Controller
         }
 
         var userId = _userManager.GetUserId(User);
-        var isParticipant = trip.Participants.Any(p => p.UserId == userId);
 
-        if (!CanManage(trip) && !isParticipant)
+        if (!TripAccess.IsMember(trip, userId) && !User.IsInRole("Admin"))
         {
             return Forbid();
         }
@@ -207,5 +208,76 @@ public class TripsController : Controller
 
         TempData["Success"] = "Calatoria a fost stearsa."; 
         return RedirectToAction(nameof(Index));
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddParticipant(int id, string email)
+    {
+        var trip = await _context.Trips
+            .Include(t => t.Participants)
+            .FirstOrDefaultAsync(t => t.Id == id);
+
+
+        if (trip is null) return NotFound();
+
+        if (!CanManage(trip)) return Forbid();
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            TempData["Error"] = "Introdu adresa de email a participantului.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        var user = await _userManager.FindByEmailAsync(email.Trim());
+        if (user is null)
+        { 
+            TempData["Error"] = "Nu exista niciun utilizator cu acest email.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        if (TripAccess.IsOrganizer(trip, user.Id))
+        {
+            TempData["Error"] = "Organizatorul face deja parte din calatorie."; 
+            return RedirectToAction(nameof(Details), new { id });
+        } 
+  
+        if (trip.Participants.Any(p => p.UserId == user.Id))
+        {
+            TempData["Error"] = "Utilizatorul este deja participant.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        trip.Participants.Add(new TripParticipant { UserId = user.Id});
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] = $"{user.FirstName} {user.LastName} a fost adaugat in calatorie.";
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveParticipant(int id, string userId)
+    {
+        var trip = await _context.Trips
+            .Include(t => t.Participants)
+            .FirstOrDefaultAsync(t => t.Id == id);
+
+        if (trip is null) return NotFound();
+
+        if (!CanManage(trip)) return Forbid();
+
+        var participant = await _context.TripParticipants.FindAsync(id, userId);
+
+        if (participant is null) return NotFound();
+
+        _context.TripParticipants.Remove(participant);
+        await _context.SaveChangesAsync();
+
+        TempData["Success"] = "Participantul a fost eliminat.";
+        return RedirectToAction(nameof(Details), new { id });
+    
     }
 }
