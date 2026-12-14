@@ -8,8 +8,16 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--tp-olive);
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--tp-olive);
+  box-shadow: 0 0 0 0.25rem rgba(122, 139, 46, 0.25);
+}
+
+.form-check-input:checked {
+  background-color: var(--tp-olive);
+  border-color: var(--tp-olive);
 }
 
 html {
@@ -38,6 +46,10 @@ html {
   --bs-link-color-rgb: 122, 139, 46;
   --bs-link-hover-color-rgb: 62, 74, 26;
   --bs-border-radius: 0.75rem;
+  --bs-primary: var(--tp-olive);
+  --bs-primary-rgb: 122, 139, 46;
+  --bs-focus-ring-color: rgba(122, 139, 46, 0.25);
+  accent-color: var(--tp-olive);
 }
 
 h1, h2, .tp-display {
@@ -96,6 +108,10 @@ h1, h2, .tp-display {
   --bs-btn-hover-bg: var(--tp-olive-dark);
   --bs-btn-hover-border-color: var(--tp-olive-dark);
   --bs-btn-active-bg: var(--tp-olive-dark);
+  --bs-btn-active-border-color: var(--tp-olive-dark);
+  --bs-btn-disabled-bg: var(--tp-olive);
+  --bs-btn-disabled-border-color: var(--tp-olive);
+  --bs-btn-focus-shadow-rgb: 122, 139, 46;
 }
 
 .btn-outline-primary {
@@ -104,6 +120,10 @@ h1, h2, .tp-display {
   --bs-btn-hover-bg: var(--tp-lime);
   --bs-btn-hover-color: var(--tp-olive-dark);
   --bs-btn-hover-border-color: var(--tp-olive);
+  --bs-btn-active-bg: var(--tp-olive);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: var(--tp-olive);
+  --bs-btn-focus-shadow-rgb: 122, 139, 46;
 }
 
 .sticker {
@@ -215,4 +235,43 @@ h1, h2, .tp-display {
 
 .btn.w-100 + .btn.w-100 {
   margin-top: 0.75rem;
+}
+
+@supports (appearance: base-select) {
+  .form-select,
+  .form-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .form-select::picker-icon {
+    display: none;
+  }
+
+  .form-select::picker(select) {
+    border: 1px solid var(--tp-olive);
+    border-radius: var(--bs-border-radius);
+    background: #fff;
+    padding: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(62, 74, 26, 0.15);
+  }
+
+  .form-select option {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+  }
+
+  .form-select option::checkmark {
+    display: none;
+  }
+
+  .form-select option:hover,
+  .form-select option:focus-visible {
+    background: var(--tp-lime);
+    color: var(--tp-olive-dark);
+  }
+
+  .form-select option:checked {
+    background: var(--tp-olive);
+    color: #fff;
+  }
 }

@@ -31,6 +31,14 @@ public class Activity : IValidatableObject
     [Display(Name = "Data de finalizare")]
     public DateTime EndDate { get; set; }
 
+    [Required(ErrorMessage = "Tipul de media este obligatoriu.")]
+    [Display(Name = "Tip media")]
+    public MediaType MediaType { get; set; } = MediaType.Image;
+
+    [StringLength(500, ErrorMessage = "Adresa media poate avea cel mult 500 de caractere.")]
+    [Display(Name = "Media")]
+    public string MediaUrl { get; set; } = string.Empty;
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public int TripId { get; set; }
