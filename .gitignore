@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+TripPlanner/wwwroot/uploads/*
+!TripPlanner/wwwroot/uploads/.gitkeep
