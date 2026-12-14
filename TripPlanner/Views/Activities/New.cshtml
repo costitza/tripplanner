@@ -11,7 +11,7 @@
         </div>
 
         <div class="card border-0 shadow-sm rounded-4 p-4">
-            <form asp-action="New" method="post">
+            <form asp-action="New" method="post" enctype="multipart/form-data">
                 <partial name="_Form" model="Model" />
                 <div class="d-flex gap-2 justify-content-end">
                     <a class="btn btn-outline-primary" asp-controller="Trips" asp-action="Details" asp-route-id="@Model.TripId">Renunță</a>
