@@ -69,6 +69,20 @@ public class ActivitiesController(
         return $"/uploads/{fileName}";
     }
 
+        private void DeleteUploadedFile(string mediaUrl)
+    {
+        if (!mediaUrl.StartsWith("/uploads/"))
+        {
+            return;
+        }
+
+        var path = Path.Combine(env.WebRootPath, "uploads", Path.GetFileName(mediaUrl));
+        if (System.IO.File.Exists(path))
+        {
+            System.IO.File.Delete(path);
+        }
+    }
+
     private async Task<string?> ResolveMediaAsync(
         MediaType type, IFormFile? mediaFile, string? mediaLink, MediaType currentType, string currentUrl)
     {
@@ -205,6 +219,8 @@ public class ActivitiesController(
             return View(input);
         }
 
+        var oldMediaUrl = activity.MediaUrl;
+
         activity.Title = input.Title;
         activity.Description = input.Description;
         activity.Status = input.Status;
@@ -213,6 +229,11 @@ public class ActivitiesController(
         activity.MediaType = input.MediaType;
         activity.MediaUrl = mediaUrl;
         await db.SaveChangesAsync();
+
+        if (oldMediaUrl != mediaUrl)
+        {
+            DeleteUploadedFile(oldMediaUrl);
+        }
 
         TempData["Success"] = "Activitatea a fost modificată.";
         return RedirectToAction("Details", "Trips", new { id = activity.TripId });
@@ -230,6 +251,7 @@ public class ActivitiesController(
 
         db.Activities.Remove(activity);
         await db.SaveChangesAsync();
+        DeleteUploadedFile(activity.MediaUrl);
 
         TempData["Success"] = "Activitatea a fost ștearsă.";
         return RedirectToAction("Details", "Trips", new { id = activity.TripId });
