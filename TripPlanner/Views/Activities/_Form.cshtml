@@ -22,6 +22,31 @@
     <span asp-validation-for="Status" class="text-danger small"></span>
 </div>
 
+<div class="mb-3">
+    <label asp-for="MediaType" class="form-label fw-medium"></label>
+    <select asp-for="MediaType" asp-items="Html.GetEnumSelectList<MediaType>()" class="form-select"></select>
+</div>
+
+<div class="mb-3" id="media-file-group">
+    <label for="mediaFile" class="form-label fw-medium">Fișier</label>
+    <input type="file" name="mediaFile" id="mediaFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm" />
+    <div class="form-text">Imagini: JPG, PNG sau WEBP, până la 5 MB. Video: MP4 sau WEBM, până la 50 MB.</div>
+    @Html.ValidationMessage("mediaFile", new { @class = "text-danger small" })
+</div>
+
+<div class="mb-3" id="media-link-group">
+    <label for="mediaLink" class="form-label fw-medium">Link YouTube sau Vimeo</label>
+    <input type="url" name="mediaLink" id="mediaLink" class="form-control"
+           placeholder="https://www.youtube.com/watch?v=..."
+           value="@(Model.MediaType == MediaType.Embed ? Model.MediaUrl : "")" />
+    @Html.ValidationMessage("mediaLink", new { @class = "text-danger small" })
+</div>
+
+@if (!string.IsNullOrEmpty(Model.MediaUrl))
+{
+    <p class="form-text mt-n2 mb-3">Activitatea are deja media. Dacă nu alegi altceva, rămâne cea actuală.</p>
+}
+
 <div class="row g-3 mb-4">
     <div class="col-md-6">
         <label asp-for="StartDate" class="form-label fw-medium"></label>
