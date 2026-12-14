@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
+using TripPlanner.Helpers;
 
 namespace TripPlanner.Controllers;
 
@@ -21,7 +22,8 @@ public class TripsController : Controller
 
     private bool CanManage(Trip trip)
     {
-        return trip.OrganizerId == _userManager.GetUserId(User) || User.IsInRole("Admin");
+        return TripAccess.IsOrganizer(trip, _userManager.GetUserId(User)) || 
+            User.IsInRole("Admin");
     }
 
 
@@ -94,9 +96,8 @@ public class TripsController : Controller
         }
 
         var userId = _userManager.GetUserId(User);
-        var isParticipant = trip.Participants.Any(p => p.UserId == userId);
 
-        if (!CanManage(trip) && !isParticipant)
+        if (!TripAccess.IsMember(trip, userId) && !User.IsInRole("Admin"))
         {
             return Forbid();
         }
