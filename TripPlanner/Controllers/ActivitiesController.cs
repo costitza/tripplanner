@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
+using TripPlanner.Helpers;
 
 namespace TripPlanner.Controllers;
 
@@ -77,7 +78,12 @@ public class ActivitiesController(
         {
             if (!string.IsNullOrWhiteSpace(mediaLink))
             {
-                return mediaLink.Trim();
+                var embedUrl = EmbedLink.ToEmbedUrl(mediaLink);
+                if (embedUrl is null)
+                {
+                    ModelState.AddModelError("mediaLink", "Linkul trebuie să fie un video YouTube sau Vimeo valid.");
+                }
+                return embedUrl;
             }
 
             if (hasCurrentMedia)
@@ -124,7 +130,7 @@ public class ActivitiesController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [RequestSizeLimit(60 * 1024 * 1024)]
+    [RequestSizeLimit(60L * 1024 * 1024)]
     public async Task<IActionResult> New(
         [Bind("Title,Description,Status,StartDate,EndDate,TripId,MediaType")] Activity activity,
         IFormFile? mediaFile,
@@ -171,7 +177,7 @@ public class ActivitiesController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [RequestSizeLimit(60 * 1024 * 1024)]
+    [RequestSizeLimit(60L * 1024 * 1024)]
     public async Task<IActionResult> Edit(
         int id,
         [Bind("Title,Description,Status,StartDate,EndDate,MediaType")] Activity input,
