@@ -1,0 +1,62 @@
+@model Trip
+
+@{
+    bool canManage = ViewBag.CanManage == true;
+}
+
+<div class="card border-0 shadow-sm rounded-4 p-4">
+    <h2 class="h5 mb-3">Participanți (@(Model.Participants.Count + 1))</h2>
+
+    <ul class="list-group list-group-flush mb-3">
+
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+            <div>
+                <span class="fw-medium">@Model.Organizer?.FirstName @Model.Organizer?.LastName</span> 
+                <span class="text-body-secondary small">(@Model.Organizer?.Email)</span>
+            </div>
+            <span class="badge bg-primary rounded-pill">Organizator</span>
+        </li>
+
+
+        @foreach (var p in Model.Participants)
+        {
+            <li class="list-group-item px-0 d-flex justify-content-between align-items-center gap-2"> 
+                <div> 
+                    @p.User?.FirstName @p.User?.LastName
+                    <span class="text-body-secondary small">(@p.User?.Email)</span>
+                </div>
+
+                @if (canManage)
+                {
+                    <form asp-action="RemoveParticipant" asp-route-id="@Model.Id" method="post" class="m-0"> 
+                        <input type="hidden" name="userId" value="@p.UserId" />
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                onclick="return confirm('Sigur elimini participantul?')">
+                            Elimină
+                        </button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
+
+    @if (!Model.Participants.Any())
+    {
+        <p class="text-body-secondary small mb-3">Nu există alți participanți adăugați încă.</p>
+    }
+
+    @if (canManage)
+    {
+        <form asp-action="AddParticipant" asp-route-id="@Model.Id" method="post" class="d-flex gap-2"> 
+            <input type="email"
+                    name="email"
+                    required
+                    class="form-control" 
+                    placeholder="Emailul utilizatorului..." /> 
+            <button type="submit" class="btn btn-primary rounded-pill px-4 text-nowrap">
+                Adaugă
+            </button>
+        </form>
+    }
+</div>
