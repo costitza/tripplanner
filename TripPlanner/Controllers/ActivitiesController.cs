@@ -312,4 +312,16 @@ public class ActivitiesController(
         TempData["Success"] = "Activitatea a fost ștearsă.";
         return RedirectToAction("Details", "Trips", new { id = activity.TripId });
     }
+
+    public async Task<IActionResult> Mine()
+    {
+        var userId = userManager.GetUserId(User);
+        var activities = await db.Activities
+            .Include(a => a.Trip)
+            .Where(a => a.AssignedUserId == userId)
+            .OrderBy(a => a.StartDate)
+            .ToListAsync();
+  
+        return View(activities);
+    }
 }
