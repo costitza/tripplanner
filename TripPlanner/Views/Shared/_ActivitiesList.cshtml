@@ -1,13 +1,7 @@
 @model Trip
 @{
     bool canManage = ViewBag.CanManage == true;
-
-    string StatusText(ActivityStatus status) => status switch
-    {
-        ActivityStatus.InDesfasurare => "În desfășurare",
-        ActivityStatus.Finalizata => "Finalizată",
-        _ => "De făcut"
-    };
+    string? currentUserId = ViewBag.CurrentUserId as string;
 }
 
 <div class="card border-0 shadow-sm rounded-4 p-4 mt-4">
@@ -50,12 +44,28 @@
                         }
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <h3 class="h6 fw-bold mb-0">@activity.Title</h3>
-                            <span class="badge status-@activity.Status.ToString().ToLower()">@StatusText(activity.Status)</span>
+                            <span class="badge status-@activity.Status.ToString().ToLower()">@activity.Status.GetDisplayName()</span>
                         </div>
+                        @if (activity.AssignedUser is not null)
+                        {
+                            <p class="small mb-2">
+                                <span class="text-body-secondary">Atribuită:</span>
+                                <strong>@activity.AssignedUser.FirstName @activity.AssignedUser.LastName</strong>
+                                @if (activity.AssignedUserId == currentUserId)
+                                {
+                                    <span class="badge text-bg-primary ms-1">Ție</span>
+                                }
+                            </p>
+                        }
                         <p class="small text-body-secondary mb-2">
                             @activity.StartDate.ToString("dd.MM.yyyy HH:mm") – @activity.EndDate.ToString("dd.MM.yyyy HH:mm")
                         </p>
                         <p class="mb-3">@activity.Description</p>
+
+                        @if (activity.AssignedUserId == currentUserId)
+                        { 
+                            <partial name="_ActivityStatusForm" model="activity" />
+                        } 
 
                         @if (canManage)
                         {

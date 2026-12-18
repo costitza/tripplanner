@@ -23,6 +23,14 @@
 </div>
 
 <div class="mb-3">
+    <label asp-for="AssignedUserId" class="form-label fw-medium"></label>
+    <select asp-for="AssignedUserId" asp-items="ViewBag.Members" class="form-select">
+        <option value="">— Neatribuită —</option>
+    </select>
+    <span asp-validation-for="AssignedUserId" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
     <label asp-for="MediaType" class="form-label fw-medium"></label>
     <select asp-for="MediaType" asp-items="Html.GetEnumSelectList<MediaType>()" class="form-select"></select>
 </div>

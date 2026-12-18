@@ -28,6 +28,7 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item"><a class="nav-link" asp-controller="Trips" asp-action="Index">Călătoriile mele</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Activities" asp-action="Mine">Activitățile mele</a></li>
                         }
                         @if (User.IsInRole("Admin"))
                         {

@@ -1,0 +1,12 @@
+@model Activity
+
+<form asp-controller="Activities" asp-action="ChangeStatus" asp-route-id="@Model.Id" method="post"
+        class="d-flex gap-2 align-items-center mb-3">
+    <select name="status" class="form-select form-select-sm">
+        @foreach (var s in Enum.GetValues<ActivityStatus>()) 
+        {
+            <option value="@s" selected="@(s == Model.Status)">@s.GetDisplayName()</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-outline-success btn-sm text-nowrap">Actualizează</button> 
+</form>

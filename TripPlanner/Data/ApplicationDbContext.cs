@@ -43,6 +43,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .WithMany(t => t.Activities)
             .HasForeignKey(a => a.TripId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Activity>()
+            .HasOne(a => a.AssignedUser)
+            .WithMany()
+            .HasForeignKey(a => a.AssignedUserId)
+            .OnDelete(DeleteBehavior.SetNull);
     }
 
 }
