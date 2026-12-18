@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TripPlanner.Data;
 using TripPlanner.Models;
 using TripPlanner.Helpers;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace TripPlanner.Controllers;
 
@@ -19,11 +20,41 @@ public class ActivitiesController(
     private static readonly string[] ImageExtensions = [".jpg", ".jpeg", ".png", ".webp"];
     private static readonly string[] VideoExtensions = [".mp4", ".webm"];
 
+    private void SetMemberList(Trip trip, string? selectedId)
+    {
+        var members = new List<ApplicationUser>();
+
+        if (trip.Organizer is not null)
+        {
+            members.Add(trip.Organizer);
+        }
+        
+
+        members.AddRange(
+            trip.Participants
+                .Where(p => p.User is not null)
+                .Select(p => p.User!)
+                .OrderBy(u => u.FirstName)
+                .ThenBy(u => u.LastName)
+        );
+
+        var items = members.Select(u => new
+        {
+            u.Id,
+            Name = $"{u.FirstName} {u.LastName}"
+        });
+
+
+        ViewBag.Members = new SelectList(items, "Id", "Name", selectedId);
+    }
+
     private async Task<Trip?> GetOwnTripAsync(int tripId)
     {
         var userId = userManager.GetUserId(User);
         var isAdmin = User.IsInRole("Admin");
         return await db.Trips
+            .Include(t => t.Organizer)
+            .Include(t => t.Participants).ThenInclude(p => p.User)
             .FirstOrDefaultAsync(t => t.Id == tripId && (isAdmin || t.OrganizerId == userId));
     }
 
@@ -32,7 +63,8 @@ public class ActivitiesController(
         var userId = userManager.GetUserId(User);
         var isAdmin = User.IsInRole("Admin");
         return await db.Activities
-            .Include(a => a.Trip)
+            .Include(a => a.Trip!).ThenInclude(t => t.Organizer)
+            .Include(a => a.Trip!).ThenInclude(t => t.Participants).ThenInclude(p => p.User)
             .FirstOrDefaultAsync(a => a.Id == id && (isAdmin || a.Trip!.OrganizerId == userId));
     }
 
@@ -134,6 +166,8 @@ public class ActivitiesController(
         }
 
         ViewBag.TripTitle = trip.Title;
+        SetMemberList(trip, null);
+
         return View(new Activity
         {
             TripId = trip.Id,
@@ -146,7 +180,7 @@ public class ActivitiesController(
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(60L * 1024 * 1024)]
     public async Task<IActionResult> New(
-        [Bind("Title,Description,Status,StartDate,EndDate,TripId,MediaType")] Activity activity,
+        [Bind("Title,Description,Status,StartDate,EndDate,TripId,MediaType,AssignedUserId")] Activity activity,
         IFormFile? mediaFile,
         string? mediaLink)
     {
@@ -154,6 +188,15 @@ public class ActivitiesController(
         if (trip is null)
         {
             return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(activity.AssignedUserId))
+        {
+            activity.AssignedUserId = null;
+        }
+        else if (!TripAccess.IsMember(trip, activity.AssignedUserId))
+        {
+            ModelState.AddModelError(nameof(Activity.AssignedUserId), "Utilizatorul selectat nu este membru al călătoriei.");
         }
 
         string? mediaUrl = null;
@@ -165,6 +208,7 @@ public class ActivitiesController(
         if (!ModelState.IsValid || mediaUrl is null)
         {
             ViewBag.TripTitle = trip.Title;
+            SetMemberList(trip, activity.AssignedUserId);
             return View(activity);
         }
 
@@ -186,6 +230,7 @@ public class ActivitiesController(
         }
 
         ViewBag.TripTitle = activity.Trip!.Title;
+        SetMemberList(activity.Trip!, activity.AssignedUserId);
         return View(activity);
     }
 
@@ -194,7 +239,7 @@ public class ActivitiesController(
     [RequestSizeLimit(60L * 1024 * 1024)]
     public async Task<IActionResult> Edit(
         int id,
-        [Bind("Title,Description,Status,StartDate,EndDate,MediaType")] Activity input,
+        [Bind("Title,Description,Status,StartDate,EndDate,MediaType,AssignedUserId")] Activity input,
         IFormFile? mediaFile,
         string? mediaLink)
     {
@@ -202,6 +247,15 @@ public class ActivitiesController(
         if (activity is null)
         {
             return NotFound();
+        }
+
+        if (string.IsNullOrWhiteSpace(input.AssignedUserId))
+        {
+            input.AssignedUserId = null;
+        }
+        else if (!TripAccess.IsMember(activity.Trip!, input.AssignedUserId))
+        {
+            ModelState.AddModelError(nameof(Activity.AssignedUserId), "Utilizatorul selectat nu este membru al călătoriei.");
         }
 
         string? mediaUrl = null;
@@ -216,6 +270,7 @@ public class ActivitiesController(
             input.TripId = activity.TripId;
             input.MediaUrl = activity.MediaUrl;
             ViewBag.TripTitle = activity.Trip!.Title;
+            SetMemberList(activity.Trip!, input.AssignedUserId);
             return View(input);
         }
 
@@ -228,6 +283,7 @@ public class ActivitiesController(
         activity.EndDate = input.EndDate;
         activity.MediaType = input.MediaType;
         activity.MediaUrl = mediaUrl;
+        activity.AssignedUserId = input.AssignedUserId;
         await db.SaveChangesAsync();
 
         if (oldMediaUrl != mediaUrl)
