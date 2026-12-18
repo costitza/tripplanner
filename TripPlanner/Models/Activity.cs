@@ -44,6 +44,11 @@ public class Activity : IValidatableObject
     public int TripId { get; set; }
     public Trip? Trip { get; set; }
 
+
+    [Display(Name = "Atribuită lui")]
+    public string? AssignedUserId { get; set; }
+    public ApplicationUser? AssignedUser { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if(EndDate <= StartDate)
