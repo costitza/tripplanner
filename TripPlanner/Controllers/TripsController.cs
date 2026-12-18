@@ -264,6 +264,7 @@ public class TripsController : Controller
     {
         var trip = await _context.Trips
             .Include(t => t.Participants)
+            .Include(t => t.Activities)
             .FirstOrDefaultAsync(t => t.Id == id);
 
         if (trip is null) return NotFound();
@@ -275,6 +276,11 @@ public class TripsController : Controller
         if (participant is null) return NotFound();
 
         _context.TripParticipants.Remove(participant);
+        foreach (var activity in trip.Activities.Where(a => a.AssignedUserId == userId))
+        {
+            activity.AssignedUserId = null;
+        }
+
         await _context.SaveChangesAsync();
 
         TempData["Success"] = "Participantul a fost eliminat.";

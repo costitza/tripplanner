@@ -324,4 +324,35 @@ public class ActivitiesController(
   
         return View(activities);
     }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangeStatus(int id, ActivityStatus status)
+    {
+        var activity = await db.Activities
+            .Include(a => a.Trip)
+            .FirstOrDefaultAsync(a => a.Id == id);
+        
+        if (activity is null) return NotFound();
+
+        var userId = userManager.GetUserId(User);
+        var canChange = activity.AssignedUserId == userId
+            || TripAccess.IsOrganizer(activity.Trip!, userId) 
+            || User.IsInRole("Admin");
+
+        if (!canChange) return Forbid();
+
+        if (!ModelState.IsValid || !Enum.IsDefined(status))
+        {
+            return BadRequest();
+        }
+
+        activity.Status = status;
+        await db.SaveChangesAsync();
+
+        TempData["Success"] = "Statusul activității a fost actualizat.";
+  
+        return RedirectToAction("Details", "Trips", new { id = activity.TripId });
+    }
 }
