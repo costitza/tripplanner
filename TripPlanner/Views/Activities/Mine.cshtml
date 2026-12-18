@@ -45,6 +45,8 @@ else
 
                         <p class="mb-3">@activity.Description</p>
 
+                        <partial name="_ActivityStatusForm" model="activity" />
+
                         <div class="mt-auto">
                             <a asp-controller="Trips" asp-action="Details" asp-route-id="@activity.TripId"
                                 class="btn btn-outline-primary btn-sm rounded-pill px-3">

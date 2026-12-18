@@ -62,6 +62,11 @@
                         </p>
                         <p class="mb-3">@activity.Description</p>
 
+                        @if (activity.AssignedUserId == currentUserId)
+                        { 
+                            <partial name="_ActivityStatusForm" model="activity" />
+                        } 
+
                         @if (canManage)
                         {
                             <div class="d-flex gap-2 mt-auto">
