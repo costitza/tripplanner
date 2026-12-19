@@ -1,0 +1,66 @@
+@model Activity
+@{
+    bool canComment = ViewBag.CanComment == true;
+    string? currentUserId = ViewBag.CurrentUserId as string;
+    bool isAdmin = User.IsInRole("Admin");
+    var comments = Model.Comments.OrderBy(c => c.CreatedAt).ToList();
+}
+
+<section id="comentarii" class="mt-5">
+    <h2 class="h4 mb-3">Comentarii (@comments.Count)</h2>
+
+    @if (!comments.Any())
+    {
+        <p class="text-body-secondary">Încă nu există comentarii. Fii primul care scrie ceva!</p>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3 mb-4">
+            @foreach (var comment in comments)
+            {
+                var isAuthor = comment.UserId == currentUserId;
+
+                <div class="card border-0 shadow-sm rounded-4 p-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <strong>@comment.User?.FirstName @comment.User?.LastName</strong>
+                            <span class="small text-body-secondary ms-2">
+                                @comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                @if (comment.UpdatedAt is not null)
+                                {
+                                    <text>· editat</text>
+                                }
+                            </span>
+                        </div>
+
+                        @if (isAuthor || isAdmin)
+                        {
+                            <div class="d-flex gap-2">
+                                @if (isAuthor)
+                                {
+                                    <a class="btn btn-outline-primary btn-sm" asp-controller="Comments" asp-action="Edit" asp-route-id="@comment.Id">Editează</a>
+                                }
+                                <form asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" method="post"
+                                      onsubmit="return confirm('Sigur vrei să ștergi comentariul?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Șterge</button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                    <p class="comment-text mb-0">@comment.Content</p>
+                </div>
+            }
+        </div>
+    }
+
+    @if (canComment)
+    {
+        <form asp-controller="Comments" asp-action="Create" method="post" class="card border-0 shadow-sm rounded-4 p-3">
+            <input type="hidden" name="activityId" value="@Model.Id" />
+            <label for="content" class="form-label fw-medium">Adaugă un comentariu</label>
+            <textarea id="content" name="content" class="form-control mb-3" rows="3" maxlength="1000" required
+                      placeholder="Scrie ce crezi despre activitate..."></textarea>
+            <button type="submit" class="btn btn-primary align-self-end">Trimite</button>
+        </form>
+    }
+</section>
