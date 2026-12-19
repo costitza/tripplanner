@@ -46,7 +46,7 @@
                             @activity.StartDate.ToString("dd.MM.yyyy HH:mm") – @activity.EndDate.ToString("dd.MM.yyyy HH:mm")
                         </p>
                         <p class="mb-3">@activity.Description</p>
-                        <a class="btn btn-primary btn-sm align-self-start mb-3" asp-controller="Activities" asp-action="Details" asp-route-id="@activity.Id">Detalii și comentarii</a>
+                        <a class="btn btn-primary btn-sm align-self-start mb-3" asp-controller="Activities" asp-action="Details" asp-route-id="@activity.Id">Detalii și comentarii (@activity.Comments.Count)</a>
 
                         @if (activity.AssignedUserId == currentUserId)
                         { 
