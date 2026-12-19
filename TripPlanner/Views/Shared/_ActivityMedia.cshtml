@@ -1,0 +1,20 @@
+@model Activity
+
+@if (!string.IsNullOrEmpty(Model.MediaUrl))
+{
+    <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-dark">
+        @switch (Model.MediaType)
+        {
+            case MediaType.Image:
+                <img src="@Model.MediaUrl" alt="@Model.Title" class="object-fit-cover" />
+                break;
+            case MediaType.Video:
+                <video src="@Model.MediaUrl" controls preload="metadata"></video>
+                break;
+            case MediaType.Embed:
+                <iframe src="@Model.MediaUrl" title="@Model.Title" loading="lazy" allowfullscreen
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                break;
+        }
+    </div>
+}

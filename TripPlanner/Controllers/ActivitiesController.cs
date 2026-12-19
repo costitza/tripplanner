@@ -313,6 +313,33 @@ public class ActivitiesController(
         return RedirectToAction("Details", "Trips", new { id = activity.TripId });
     }
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var activity = await db.Activities
+            .Include(a => a.Trip).ThenInclude(t => t!.Participants)
+            .Include(a => a.AssignedUser)
+            .Include(a => a.Comments).ThenInclude(c => c.User)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (activity is null)
+        {
+            return NotFound();
+        }
+
+        var userId = userManager.GetUserId(User);
+        var isAdmin = User.IsInRole("Admin");
+
+        if (!isAdmin && !TripAccess.IsMember(activity.Trip!, userId))
+        {
+            return NotFound();
+        }
+
+        ViewBag.CanManage = isAdmin || TripAccess.IsOrganizer(activity.Trip!, userId);
+        ViewBag.CanComment = TripAccess.IsMember(activity.Trip!, userId);
+        ViewBag.CurrentUserId = userId;
+        return View(activity);
+    }
+
     public async Task<IActionResult> Mine()
     {
         var userId = userManager.GetUserId(User);
