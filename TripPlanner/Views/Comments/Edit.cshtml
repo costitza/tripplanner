@@ -1,0 +1,32 @@
+@model Comment
+@{
+    ViewData["Title"] = "Editează comentariul";
+}
+
+<div class="row justify-content-center my-4 my-md-5">
+    <div class="col-lg-7">
+        <div class="text-center mb-4">
+            <span class="sticker mb-3">@Model.Activity!.Title</span>
+            <h1 class="h2">Editează comentariul</h1>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label fw-medium"></label>
+                    <textarea asp-for="Content" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="Content" class="text-danger small"></span>
+                </div>
+                <div class="d-flex gap-2 justify-content-end">
+                    <a class="btn btn-outline-primary" asp-controller="Activities" asp-action="Details"
+                       asp-route-id="@Model.ActivityId" asp-fragment="comentarii">Renunță</a>
+                    <button type="submit" class="btn btn-primary">Salvează</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
