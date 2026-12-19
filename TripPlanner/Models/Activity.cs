@@ -49,6 +49,8 @@ public class Activity : IValidatableObject
     public string? AssignedUserId { get; set; }
     public ApplicationUser? AssignedUser { get; set; }
 
+    public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if(EndDate <= StartDate)
