@@ -275,3 +275,7 @@ h1, h2, .tp-display {
     color: #fff;
   }
 }
+
+.comment-text {
+  white-space: pre-line;
+}

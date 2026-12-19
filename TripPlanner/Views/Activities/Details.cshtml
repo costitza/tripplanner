@@ -1,0 +1,61 @@
+@model Activity
+@{
+    ViewData["Title"] = Model.Title;
+    bool canManage = ViewBag.CanManage == true;
+    string? currentUserId = ViewBag.CurrentUserId as string;
+}
+
+<div class="my-4">
+    <div class="d-flex justify-content-end mb-4">
+        <a class="btn btn-outline-secondary rounded-pill px-4" asp-controller="Trips" asp-action="Details" asp-route-id="@Model.TripId">
+            Înapoi la călătorie
+        </a>
+    </div>
+
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-7">
+            <partial name="_ActivityMedia" model="Model" />
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <h1 class="h3 mb-0">@Model.Title</h1>
+                    <span class="badge status-@Model.Status.ToString().ToLower()">@Model.Status.GetDisplayName()</span>
+                </div>
+
+                <p class="small text-body-secondary mb-2">
+                    @Model.StartDate.ToString("dd.MM.yyyy HH:mm") – @Model.EndDate.ToString("dd.MM.yyyy HH:mm")
+                </p>
+
+                @if (Model.AssignedUser is not null)
+                {
+                    <p class="small mb-3">
+                        <span class="text-body-secondary">Atribuită:</span>
+                        <strong>@Model.AssignedUser.FirstName @Model.AssignedUser.LastName</strong>
+                    </p>
+                }
+
+                <p class="mb-4">@Model.Description</p>
+
+                @if (Model.AssignedUserId == currentUserId)
+                {
+                    <partial name="_ActivityStatusForm" model="Model" />
+                }
+
+                @if (canManage)
+                {
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm" asp-action="Edit" asp-route-id="@Model.Id">Editează</a>
+                        <form asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                              onsubmit="return confirm('Sigur vrei să ștergi activitatea?');">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Șterge</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <partial name="_Comments" model="Model" />
+</div>
