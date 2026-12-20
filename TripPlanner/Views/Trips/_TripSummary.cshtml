@@ -1,0 +1,33 @@
+@model Trip
+
+@{
+    bool canManage = ViewBag.CanManage == true;
+}
+
+<div id="rezumat" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h5 mb-0">Rezumatul itinerariului</h2>
+
+        @if (canManage)
+        {
+            <form asp-controller="TripSummaries" asp-action="Generate" asp-route-tripId="@Model.Id" method="post"
+                  onsubmit="this.querySelector('button').disabled = true">
+                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                    @(Model.Summary is null ? "Generează rezumatul" : "Actualizează rezumatul")
+                </button>
+            </form>
+        }
+    </div>
+
+    @if (Model.Summary is null)
+    {
+        <p class="text-body-secondary mb-0">Rezumatul nu a fost generat încă.</p>
+    }
+    else
+    {
+        <p class="comment-text mb-2">@Model.Summary.Content</p>
+        <div class="text-body-secondary small">
+            Generat la @Model.Summary.GeneratedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+        </div>
+    }
+</div>
