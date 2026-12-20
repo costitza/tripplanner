@@ -383,6 +383,37 @@ namespace TripPlanner.Migrations
                     b.ToTable("TripParticipants");
                 });
 
+            modelBuilder.Entity("TripPlanner.Models.TripSummary", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("GeneratedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("SourceHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<int>("TripId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TripId")
+                        .IsUnique();
+
+                    b.ToTable("TripSummaries");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -501,6 +532,17 @@ namespace TripPlanner.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("TripPlanner.Models.TripSummary", b =>
+                {
+                    b.HasOne("TripPlanner.Models.Trip", "Trip")
+                        .WithOne("Summary")
+                        .HasForeignKey("TripPlanner.Models.TripSummary", "TripId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trip");
+                });
+
             modelBuilder.Entity("TripPlanner.Models.Activity", b =>
                 {
                     b.Navigation("Comments");
@@ -511,6 +553,8 @@ namespace TripPlanner.Migrations
                     b.Navigation("Activities");
 
                     b.Navigation("Participants");
+
+                    b.Navigation("Summary");
                 });
 #pragma warning restore 612, 618
         }

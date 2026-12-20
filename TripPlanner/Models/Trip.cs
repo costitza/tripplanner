@@ -40,6 +40,8 @@ public class Trip : IValidatableObject
 
     public ICollection<Activity> Activities { get; set; } = new List<Activity>();
 
+    public TripSummary? Summary { get; set; }
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         if (EndDate < StartDate)

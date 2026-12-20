@@ -11,6 +11,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<TripParticipant> TripParticipants { get; set; }
     public DbSet<Activity> Activities { get; set; }
     public DbSet<Comment> Comments { get; set; }
+    public DbSet<TripSummary> TripSummaries { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -62,6 +63,12 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             .WithMany()
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        builder.Entity<TripSummary>()
+            .HasOne(s => s.Trip)
+            .WithOne(t => t.Summary)
+            .HasForeignKey<TripSummary>(s => s.TripId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 
 }
