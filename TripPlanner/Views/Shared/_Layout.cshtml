@@ -27,6 +27,7 @@
                         <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Acasă</a></li>
                         @if (User.Identity?.IsAuthenticated == true)
                         {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
                             <li class="nav-item"><a class="nav-link" asp-controller="Trips" asp-action="Index">Călătoriile mele</a></li>
                             <li class="nav-item"><a class="nav-link" asp-controller="Activities" asp-action="Mine">Activitățile mele</a></li>
                         }
