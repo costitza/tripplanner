@@ -1,5 +1,30 @@
 ﻿@{
     ViewData["Title"] = "Acasă";
+    bool logat = User.Identity?.IsAuthenticated == true;
+
+    var avantaje = new[]
+    {
+        ("🗺️", "Totul într-un singur loc", "Călătoria, participanții, activitățile și discuțiile stau împreună, nu împrăștiate prin grupuri de chat și notițe."),
+        ("✅", "Fiecare știe ce are de făcut", "Activitățile se atribuie unui membru al grupului, iar statusul arată imediat ce e gata și ce mai rămâne."),
+        ("📸", "Planuri cu poze și video", "Fiecare activitate are o imagine, un video sau un link YouTube, ca toată lumea să știe unde merge."),
+        ("💬", "Discuții la obiect", "Comentariile stau direct pe activitate, deci nu se pierd printre alte mesaje."),
+        ("✨", "Rezumat generat cu AI", "Organizatorul primește dintr-un click un raport pe zile: ce e finalizat, ce e întârziat și ce urmează."),
+        ("🔒", "Privat pentru grupul tău", "O călătorie e vizibilă doar organizatorului și participanților ei.")
+    };
+
+    var exemple = new[]
+    {
+        ("brasov.jpg", "Weekend la Brașov", "Brașov, România", "3 zile", "4 participanți", "Drumeție pe Tâmpa, cină în Centrul Vechi și o zi la Castelul Bran."),
+        ("cluj.jpg", "City break în Cluj", "Cluj-Napoca, România", "4 zile", "3 participanți", "Tur ghidat prin centrul istoric, Grădina Botanică și Salina Turda."),
+        ("delta.jpg", "Aventură în Delta Dunării", "Crișan, Tulcea", "5 zile", "4 participanți", "Plimbări cu barca pe canale, observarea păsărilor și mâncare pescărească.")
+    };
+
+    var testimoniale = new[]
+    {
+        ("coral", "Ioana Marin", "Organizatoare, City break în Cluj", "Pentru prima dată n-a mai trebuit să întreb de zece ori în grup cine se ocupă de ce! Când ne-a prins ploaia și am mutat excursia la Salina Turda, toată lumea a văzut schimbarea în câteva secunde."),
+        ("purple", "Mihai Dumitrescu", "Organizator, Aventură în Delta Dunării", "Rezumatul AI e preferatul meu. Apăs un buton și știu exact ce mai e de rezervat pentru Deltă și cine se ocupă. Mi-a scutit o grămadă de mesaje și de telefoane."),
+        ("olive", "Radu Georgescu", "Participant, Weekend la Brașov", "Eram sceptic la început, acum nu mai plec fără el. Văd pe fiecare activitate cine ia biletele, cum arată locul și ce s-a discutat. Weekendul la Brașov a mers strună!")
+    };
 }
 
 <section class="tp-hero rounded-5 p-4 p-md-5 mt-4">
@@ -9,13 +34,14 @@
             <h1 class="display-5 mb-3">Planifică aventura <span class="tp-gradient-text">împreună</span></h1>
             <p class="lead mb-4">Creează călătoria, invită-ți prietenii și organizați fiecare activitate într-un singur loc.</p>
             <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
-                @if (User.Identity?.IsAuthenticated == true)
+                @if (logat)
                 {
-                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
+                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Create">Planifică o călătorie</a>
+                    <a class="btn btn-outline-primary btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
                 }
                 else
                 {
-                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Înregistrează-te</a>
+                    <a class="btn btn-primary btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Creează cont</a>
                     <a class="btn btn-outline-primary btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Login">Autentifică-te</a>
                 }
             </div>
@@ -55,7 +81,7 @@
             <div class="tp-tile tile-amber p-4 h-100">
                 <div class="tp-tile-number">03</div>
                 <h3 class="h5 fw-bold">Organizezi activități</h3>
-                <p class="mb-0">Fiecare activitate are status, date, poze sau video.</p>
+                <p class="mb-0">Fiecare activitate are status, date, un responsabil și poze sau video.</p>
             </div>
         </div>
         <div class="col-sm-6 col-lg-3">
@@ -68,15 +94,87 @@
     </div>
 </section>
 
+<section class="mt-5 pt-4">
+    <div class="text-center mb-4">
+        <span class="sticker mb-3">Inspirație</span>
+        <h2>Călătorii planificate cu Trip Planner</h2>
+    </div>
+    <div class="row g-4">
+        @foreach (var (poza, titlu, destinatie, durata, oameni, descriere) in exemple)
+        {
+            <div class="col-md-4">
+                <div class="card card-polaroid tp-soft-card rounded-4 h-100">
+                    <img src="~/images/seed/@poza" alt="@titlu" class="tp-trip-img rounded-3 w-100" />
+                    <div class="pt-3 px-1">
+                        <h3 class="h5 fw-bold mb-1">@titlu</h3>
+                        <p class="tp-destination fw-medium mb-2">📍 @destinatie</p>
+                        <div class="d-flex gap-2 mb-2">
+                            <span class="badge rounded-pill tp-pill accent-coral">@durata</span>
+                            <span class="badge rounded-pill tp-pill accent-olive">@oameni</span>
+                        </div>
+                        <p class="small mb-0">@descriere</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="mt-5 pt-4">
+    <div class="text-center mb-4">
+        <span class="sticker mb-3">De ce Trip Planner</span>
+        <h2>Avantajele platformei</h2>
+        <p class="text-body-secondary mx-auto tp-lead-narrow">Trip Planner e gândit pentru grupuri de prieteni care vor să plece împreună fără haosul din chat: cine rezervă, ce mai e de făcut și unde ne vedem.</p>
+    </div>
+    <div class="row g-3">
+        @foreach (var (icon, titlu, text) in avantaje)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="tp-feature rounded-4 p-4 h-100">
+                    <div class="tp-feature-icon mb-3">@icon</div>
+                    <h3 class="h5 fw-bold">@titlu</h3>
+                    <p class="mb-0">@text</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="mt-5 pt-4">
+    <div class="text-center mb-4">
+        <span class="sticker mb-3">Din versiunea demo</span>
+        <h2>Ce spun utilizatorii</h2>
+        <p class="small text-body-secondary">Testimoniale ilustrative, scrise în numele utilizatorilor demo ai aplicației.</p>
+    </div>
+    <div class="row g-3">
+        @foreach (var (culoare, nume, rol, citat) in testimoniale)
+        {
+            <div class="col-md-4">
+                <figure class="tp-soft-card tp-quote accent-@culoare rounded-4 p-4 h-100 mb-0 d-flex flex-column">
+                    <div class="tp-stars mb-2">★★★★★</div>
+                    <blockquote class="flex-grow-1 mb-4">@citat</blockquote>
+                    <figcaption class="d-flex align-items-center gap-3">
+                        <span class="tp-avatar">@string.Concat(nume.Split(' ').Select(parte => parte[0]))</span>
+                        <span>
+                            <span class="fw-bold d-block">@nume</span>
+                            <span class="small text-body-secondary">@rol</span>
+                        </span>
+                    </figcaption>
+                </figure>
+            </div>
+        }
+    </div>
+</section>
+
 <section class="tp-cta rounded-5 p-4 p-md-5 mt-5 text-center">
     <h2 class="mb-3">Gata de drum?</h2>
     <p class="lead mb-4">Următoarea aventură începe cu o singură călătorie creată.</p>
-    @if (User.Identity?.IsAuthenticated == true)
+    @if (logat)
     {
-        <a class="btn btn-light btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Index">Mergi la călătoriile mele</a>
+        <a class="btn btn-light btn-lg rounded-pill px-4" asp-controller="Trips" asp-action="Create">Planifică o călătorie</a>
     }
     else
     {
-        <a class="btn btn-light btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Creează-ți cont</a>
+        <a class="btn btn-light btn-lg rounded-pill px-4" asp-area="Identity" asp-page="/Account/Register">Creează cont</a>
     }
 </section>
